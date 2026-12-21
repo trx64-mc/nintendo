@@ -1,0 +1,736 @@
+schema = 1
+
+[[source]]
+id = "cpus/cpu-65816-snes"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-snes/ALU.vhd"
+to = "cores/snes/rtl/65C816/ALU.vhd"
+sha256 = "1cb9406be019a02bc96be2bdab6c2eb297771ee4c39446288f4be1487c7bb379"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-snes/AddSubBCD.vhd"
+to = "cores/snes/rtl/65C816/AddSubBCD.vhd"
+sha256 = "0a6fb52fe4f927129359b814083de78b376305b702d93965d8bc6d7d1d2e4676"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-snes/AddrGen.vhd"
+to = "cores/snes/rtl/65C816/AddrGen.vhd"
+sha256 = "db4ecaee3f642a17c04a2989f1706b6c9b6c29acb6ab2f1e41500053015d9ecb"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-snes/BCDAdder.vhd"
+to = "cores/snes/rtl/65C816/BCDAdder.vhd"
+sha256 = "17883b5ac6a1befadc066598007916fc4852f3db66016e65b18065804be454f6"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-snes/MCode.vhd"
+to = "cores/snes/rtl/65C816/MCode.vhd"
+sha256 = "340db3511e2ca9486a22c38cfef6b2357b19e43a84016408fad3f32c6710302d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-snes/P65816_pkg.vhd"
+to = "cores/snes/rtl/65C816/P65816_pkg.vhd"
+sha256 = "f92db0e4662207a9269b63e32542c608ea254fa5627eeb62905af9ceb03ec90b"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-snes/P65C816.vhd"
+to = "cores/snes/rtl/65C816/P65C816.vhd"
+sha256 = "1485b14e330acc8ca1525925ed72e3bd563954941ba0da4c02c504c32fd08455"
+mode = "100644"
+
+[[source]]
+id = "cpus/cpu-spc700"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/ALU.vhd"
+to = "cores/snes/rtl/SPC700/ALU.vhd"
+sha256 = "a15e10a301b338de968c75c81c1f7d7ae7cc3d7c6d37f187a9612445119c7ddd"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/AddSub.vhd"
+to = "cores/snes/rtl/SPC700/AddSub.vhd"
+sha256 = "c57b541e66d5f1ab7d3239d90ba344091deddead8a834a39d38c56ccb6ab3901"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/AddrGen.vhd"
+to = "cores/snes/rtl/SPC700/AddrGen.vhd"
+sha256 = "26c79926cfd5a89b74d6115264cd06d0662f8bb65aa6d3e98fe753387532567f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/BCDAdj.vhd"
+to = "cores/snes/rtl/SPC700/BCDAdj.vhd"
+sha256 = "f568f5e55c507c1a2e0fb08569fce147526626cd884579eceae03a2b304bd204"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/MCode.vhd"
+to = "cores/snes/rtl/SPC700/MCode.vhd"
+sha256 = "375b9e19f49d8af045f74c2ba415494e1c1753a1c84c839d3c1a7e1b84fa50c5"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/MulDiv.vhd"
+to = "cores/snes/rtl/SPC700/MulDiv.vhd"
+sha256 = "072e1a0f952b67635c35655e62fcd5f37c4841306f82f2c00514d9fe02f51b4f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/SPC700.vhd"
+to = "cores/snes/rtl/SPC700/SPC700.vhd"
+sha256 = "fb7a0c955ddaf22ad4a28a950ad14b3043a2c0e9a0b797ea63d97be70890968e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-spc700/SPC700_pkg.vhd"
+to = "cores/snes/rtl/SPC700/SPC700_pkg.vhd"
+sha256 = "9f3746080ad6371287bd54eafc4d357e86d3817b3bb057313c2ac0ce9e9c3373"
+mode = "100644"
+
+[[source]]
+id = "host-platform/av-port"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/host-platform/av-port/avid_pins.xdc"
+to = "cores/snes/mono/avid_pins.xdc"
+sha256 = "d5e78300238d909cf343be5724167d5bad6ba4db2439155d8077e97d7c214eee"
+mode = "100644"
+
+[[source]]
+id = "host-platform/large-core-host"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/app_i2c.v"
+to = "cores/snes/mono/host/app_i2c.v"
+sha256 = "505afb25cf9d0824d61dce57192dd38a3b24cbb1a1df09eb97749b20144ffb7e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/app_input.v"
+to = "cores/snes/mono/host/app_input.v"
+sha256 = "1a2728b74605c52ed1497f11707268b378c55dbcee03a90c9184b4e621c51d06"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/av_rgb.v"
+to = "cores/snes/mono/host/av_rgb.v"
+sha256 = "429e46a4f436bad774273620fdd3ad4c56f2c1a007f8be433d015e90b2d6bd5a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bling_io.v"
+to = "cores/snes/mono/host/bling_io.v"
+sha256 = "eba3d176bdb815ed0e996c74f4ddc685ca8f55a5a3f5e472f0f26f081b3e5ead"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bling_keyboard.v"
+to = "cores/snes/mono/host/bling_keyboard.v"
+sha256 = "afe37d0ac7b18313cf40d1e3ec5c5889bd63b775f3410104f72d01379a472ee4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bootrom_pkg.vhd"
+to = "cores/snes/mono/host/bootrom_pkg.vhd"
+sha256 = "23af547c23e6bfdceda087c3f48fecf800be3b485dfb4701e706a3219a9ebd33"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/c64_text.v"
+to = "cores/snes/mono/host/c64_text.v"
+sha256 = "32d91c43e9d011f15c7e0fbe14bf07e7f5f841676f21398b2ce320584c63e9b2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/c64u_keyboard.v"
+to = "cores/snes/mono/host/c64u_keyboard.v"
+sha256 = "1e8d852d2ba4bc78be537b87b064dbed0713047317397ecdbf9210d5f29e5a9c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cache_cfg_pkg.vhd"
+to = "cores/snes/mono/host/cache_cfg_pkg.vhd"
+sha256 = "67a1cf45d1d470533ffa3534d001c92142c36011919759d2c5cbbdbdcb3978e9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cal_seq.v"
+to = "cores/snes/mono/host/cal_seq.v"
+sha256 = "c007f73250cd72b6850d894222d0891a62026883a5adead472fdb9026bc62236"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cart_fill.v"
+to = "cores/snes/mono/host/cart_fill.v"
+sha256 = "234c00a1e1e1e07312682477ab5afea643bc533e2ff6fcd97204d9aa645f201d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/case_leds.v"
+to = "cores/snes/mono/host/case_leds.v"
+sha256 = "22b0d1a93de85f2e23c0b3e5617790cb25cb42dea46575e161fecc7cbcebccba"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cdce_mode.v"
+to = "cores/snes/mono/host/cdce_mode.v"
+sha256 = "38c385347918ba079946873cb82d82e4cf99ab0ead4d08afc7ba58e51ba13512"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/con_ring.v"
+to = "cores/snes/mono/host/con_ring.v"
+sha256 = "64140e6e8d80a39f4bfaaaa767aa611987a495ccd8b8a5fa7559915269dcd4b3"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_ctrl.v"
+to = "cores/snes/mono/host/ddr2_ctrl.v"
+sha256 = "96814a264252bbd07cf2dec49b0b75f520907af2634877ee090160d0af51acad"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_lean.v"
+to = "cores/snes/mono/host/ddr2_lean.v"
+sha256 = "c58e7384237ccb9176aa84f06a2bf86a0ed2bf34f8e3640b546bdad5a9a64b87"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_pins.xdc"
+to = "cores/snes/mono/host/ddr2_pins.xdc"
+sha256 = "fe8a80feaaf6349cfcfdbb7e83547a1f07ecf922d25d9af7916515525546a691"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_port.v"
+to = "cores/snes/mono/host/ddr2_port.v"
+sha256 = "470bf676b4fe289cb9c4f7f651347d1f17b46a15b1a7ec6cd40a94f2289916fb"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/dfx_decouple.v"
+to = "cores/snes/mono/host/dfx_decouple.v"
+sha256 = "a41ee63ac2564793e0a5ed4d0c358dc8c1b1745d37128f50b6b6759f3a4fbda9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/esp_ctl.v"
+to = "cores/snes/mono/host/esp_ctl.v"
+sha256 = "e57b38bcf8c61a9c27fd2be1bd432cf0db8008218a737811c0bcc68ffe88b562"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/flash_gate.vhd"
+to = "cores/snes/mono/host/flash_gate.vhd"
+sha256 = "8e116d2031628c6610f268394d8ac33541f0a8a1c3d2b791798072080c685490"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/gideon_vhdl.tcl"
+to = "cores/snes/mono/host/gideon_vhdl.tcl"
+sha256 = "1ca451ab716e70bf6e4eb12950078b73813c9c943f1ca4734cfebf3d3ea60134"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/hdmi_enc/hdmi.v"
+to = "cores/snes/mono/host/hdmi_enc/hdmi.v"
+sha256 = "ea73b4f3edd0c4c5aa3b92205620342ba4568ac509ddc66f00164051051e49a6"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/hdmi_modes.vh"
+to = "cores/snes/mono/host/hdmi_modes.vh"
+sha256 = "adbd0161c4b2753a779de42a67280326e3544b04c493b7e6fed600593d45d768"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/hdmi_out.v"
+to = "cores/snes/mono/host/hdmi_out.v"
+sha256 = "2e305cd726aa5ddfc975459e10365425b956fa759168aae427f4aa5f6bda0e27"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/hdmi_timing.v"
+to = "cores/snes/mono/host/hdmi_timing.v"
+sha256 = "7bdb192f5dec5bb8cb38058025882dc7401ad9b7c56e7805ee54a7b101ed190a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/i2s_out.v"
+to = "cores/snes/mono/host/i2s_out.v"
+sha256 = "a4e956a4c64ea7388944879b624320167744eb02ecb1fb7c8f69734a0e7f19bc"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/jtag_dbg.v"
+to = "cores/snes/mono/host/jtag_dbg.v"
+sha256 = "5562d6d760c1db985049915cb1b43ba89b0fba37e2eef8da7f81860d7c0870e9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mem/ovl_font12.mem"
+to = "cores/snes/mono/host/mem/ovl_font12.mem"
+sha256 = "a2e0a48430d58b6cd9b1af6e2095c83a5a2406c4d0516027faecfca052a2e3d4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mem/ovl_font8.mem"
+to = "cores/snes/mono/host/mem/ovl_font8.mem"
+sha256 = "73dd4f5861066a09dbdb1c7dc80ce8e5667374aac1e38ed6712ce144fd537aa4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mode_ctl.v"
+to = "cores/snes/mono/host/mode_ctl.v"
+sha256 = "c4de6fd49be113c941fa5a3685f42e0dcc5cd307de557ba81b16daf0c0a3ca6d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mode_req.v"
+to = "cores/snes/mono/host/mode_req.v"
+sha256 = "166aa061a1bea60715486973268ccbc5ab1ba6ddfaba1c9cf726f3d85a31719d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/overlay.v"
+to = "cores/snes/mono/host/overlay.v"
+sha256 = "7d4febd5271b0efb6a341ba78cedc3837ee42092897d8ab0dd846e23c2bc621c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pal_ram.v"
+to = "cores/snes/mono/host/pal_ram.v"
+sha256 = "edfad4b74fb88e9c122f74d2359b11e69ca56a50e6ad6c956744656b6e1a37bd"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pins.xdc"
+to = "cores/snes/mono/host/pins.xdc"
+sha256 = "4285a41fb9db6ab860be263191ba739110a3cf20e22a16496595c2aa7957632f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pix_layer.v"
+to = "cores/snes/mono/host/pix_layer.v"
+sha256 = "8a6bd970465bdac750580fda1e0e9229c6748e00569881c0d01fbf26e72c5ab9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pktport_host.v"
+to = "cores/snes/mono/host/pktport_host.v"
+sha256 = "1992075a38a2f9641193fcfa67cc8d104e9df46955d24a6fe783d70312535809"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/portlock_clk.v"
+to = "cores/snes/mono/host/portlock_clk.v"
+sha256 = "9557a50c17396c6f9ae13413486ad33ff042e9ee558107f2d1e4e0e973ae7ba8"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pseudo_dpram_8x32_x7.vhd"
+to = "cores/snes/mono/host/pseudo_dpram_8x32_x7.vhd"
+sha256 = "dcd5b331c2c0928a24750e90a370a973f9d7a52410693286ca9da3c61b7201c1"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/reu_ddr_map.v"
+to = "cores/snes/mono/host/reu_ddr_map.v"
+sha256 = "79086cfb382b6cdb5242f674b4ad65ae072ebe446a5380cb4d32af68e0c029bf"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_dbg.v"
+to = "cores/snes/mono/host/rv_dbg.v"
+sha256 = "32579aa9737ea91b8bee0b72004a25b5d157701ccf98895d435c65861d07e5f5"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_dcache.vhd"
+to = "cores/snes/mono/host/rv_dcache.vhd"
+sha256 = "a1cdb64201875efe2f02c434002e6e0bf461706fb0fbf8d9cd49a488dc1b376d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_icache.vhd"
+to = "cores/snes/mono/host/rv_icache.vhd"
+sha256 = "6bdb07d1de94fa277d5a9a814c0f8718075ff06b816a49a347e97c49170d631e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rvlite_wrapper_dc.vhd"
+to = "cores/snes/mono/host/rvlite_wrapper_dc.vhd"
+sha256 = "28012962994c96b5426fe792929eb64468cd8990b183573dd0d49f35f215f3d9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/top.v"
+to = "cores/snes/mono/host/top.v"
+sha256 = "7983db46ccc672d25d2743ef99b6286d875d0796cb9b8fc88266bb6877d29c2c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/trx_gain.v"
+to = "cores/snes/mono/host/trx_gain.v"
+sha256 = "fcd5d2eb97271b07cd1f69459ac0d71cbfab026778e744644537b7e093fde497"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/trx_tone.v"
+to = "cores/snes/mono/host/trx_tone.v"
+sha256 = "c705f7e9bf822a32804c871d649016b72d93aaab998b9aa980b423861b81121a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/uci_unit.vhd"
+to = "cores/snes/mono/host/uci_unit.vhd"
+sha256 = "705179702e4be82a2d0235d6c9cb1706f79dedadcdbab760fd7c1219e697fc2a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ui_buttons.v"
+to = "cores/snes/mono/host/ui_buttons.v"
+sha256 = "c275c19ecf8826bce31eb0a7e4cddd49ef3b7b4fc2124d188a1ef5055217bb03"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ultimate_sys.vhd"
+to = "cores/snes/mono/host/ultimate_sys.vhd"
+sha256 = "677c80f22174fa511322cb6657d806756ef0dd869930b0fef79963c00bd35a57"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_dpram.vhd"
+to = "cores/snes/mono/host/usb_dpram.vhd"
+sha256 = "a82bd587f45786ffffdc016840d1b388e74f1d5ad663d0d91f5d1089b4c37af0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_phy.v"
+to = "cores/snes/mono/host/usb_phy.v"
+sha256 = "edf86e3ce3ad9783da85f123a61ba31a3a3ba59403c67a730522e5c3bbf26a82"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_pins.xdc"
+to = "cores/snes/mono/host/usb_pins.xdc"
+sha256 = "a54bef36e0616d4a55b58e5838c1d909aca4e0110cead44879c516c1bd3a99e2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/vic_scaler.v"
+to = "cores/snes/mono/host/vic_scaler.v"
+sha256 = "256ffaa8d4cd613d603e058316ab82eb42959f03ff75958f09a402f026e28e6e"
+mode = "100644"
+
+[[source]]
+id = "io-chips/io-snes-coprocessors"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/io-chips/io-snes-coprocessors/DSP/DSP_LHRomMap.vhd"
+to = "cores/snes/rtl/chip/DSP/DSP_LHRomMap.vhd"
+sha256 = "3e1d769897feb561c4022de383c4979823e3068cdcfe661860738509d8150851"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/io-chips/io-snes-coprocessors/DSP/DSPn.vhd"
+to = "cores/snes/rtl/chip/DSP/DSPn.vhd"
+sha256 = "933e05cc0c902a35982a3c4a32b287af0622b21a52c252aae0f6835084089b8d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/io-chips/io-snes-coprocessors/DSP/OBC1.vhd"
+to = "cores/snes/rtl/chip/DSP/OBC1.vhd"
+sha256 = "bb432d1954470bef78e29ae3e54233d988eb1dda9bc1847d65d8e8de0e46680d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/io-chips/io-snes-coprocessors/RTC4513.vhd"
+to = "cores/snes/rtl/chip/RTC4513.vhd"
+sha256 = "15a60a6d73fca16373e72597354b1a9a395988db6a4eed5043be9c95d3e2e1a7"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/io-chips/io-snes-coprocessors/SRTC.vhd"
+to = "cores/snes/rtl/chip/SRTC.vhd"
+sha256 = "bfb0571a438dcd8f1b2b26a76ca1563a6eb0357f50b37e50caf6e645b16eb636"
+mode = "100644"
+
+[[source]]
+id = "reference-machines/ddt-mandelbrot"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/gtp_pins.xdc"
+to = "cores/snes/mono/host/gtp_pins.xdc"
+sha256 = "15c16bfc09b3312791c94c1538b62c471a3f7958920dc3ebafd0925eaff7edba"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/LICENSE-APACHE"
+to = "cores/snes/mono/host/hdmi_enc/LICENSE-APACHE"
+sha256 = "7c6c1ea9fbe1f376e2fc1ff4b0e5fe3f9896dd41f9fff101b7e69994a55f0d56"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/LICENSE-MIT"
+to = "cores/snes/mono/host/hdmi_enc/LICENSE-MIT"
+sha256 = "b39d2287911147fbe58a5a288aa0f2a38b4459575e168551c2a3e3853e01536d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/audio_clock_regeneration_packet.sv"
+to = "cores/snes/mono/host/hdmi_enc/audio_clock_regeneration_packet.sv"
+sha256 = "c07e7b7b928792464d69f34d41b56fec380d2c4829f66bd864db383a2f326464"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/auxiliary_video_information_info_frame.sv"
+to = "cores/snes/mono/host/hdmi_enc/auxiliary_video_information_info_frame.sv"
+sha256 = "67a76d1f52e149306115f67180874bdfd63cd64def86ea3bc8124f83cedd412d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/packet_assembler.sv"
+to = "cores/snes/mono/host/hdmi_enc/packet_assembler.sv"
+sha256 = "9345b3f303b4fed881a06856d62e43b93ba64376f50ca93165d0111e600ee822"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/packet_picker.sv"
+to = "cores/snes/mono/host/hdmi_enc/packet_picker.sv"
+sha256 = "b73a96bc5dc89ad9df82d0757883edb5e70038d6638857d6459a65c69662d083"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/tmds_channel.sv"
+to = "cores/snes/mono/host/hdmi_enc/tmds_channel.sv"
+sha256 = "24bc60b92e12b2b9b9ab1a5f52ef6785a3f582aa40f3771015c1ac46d1086d91"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_gtp.v"
+to = "cores/snes/mono/host/hdmi_gtp.v"
+sha256 = "d651cc7d8c165b14bf7767b19e3eee942b180bddf01df0c9f2f090bf20bdda0c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/tmds_rep.v"
+to = "cores/snes/mono/host/tmds_rep.v"
+sha256 = "e03eb52fc0bb63b5d80b1163e2ef1b9c6367ba2ce1dc3c3bec5cb70edfa12eed"
+mode = "100644"
+
+[[source]]
+id = "reference-machines/snes"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/core_timing.tcl"
+to = "cores/snes/core_timing.tcl"
+sha256 = "94ac23976ea9f8044cf496379a3df4ef6c80735aa7614a4d49c48d4f4ed35b60"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/gen/snes.v"
+to = "cores/snes/gen/snes.v"
+sha256 = "0d2608e5c9301e537f2096fd3f5f917cec5da1deab215ca2bab7ed0076a79474"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/gen/snes.vhd.sha256"
+to = "cores/snes/gen/snes.vhd.sha256"
+sha256 = "eac9eb10edd6d0b47bd777abde38d82f2cfbf9976920eadcd69f975233b232c5"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/gen/snes_ghdl.v.gz"
+to = "cores/snes/gen/snes_ghdl.v.gz"
+sha256 = "684980014182be866d560b24e33f37957106c4937f49e9fa2a4e4ff3206f8ee7"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/ip/snes_ip.vhd"
+to = "cores/snes/ip/snes_ip.vhd"
+sha256 = "d54783728aa6222e8cc5ee04a805132925eb4d5537d39ddb5e7fd16bb14b4aa9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/ip/snes_sys.vhd"
+to = "cores/snes/ip/snes_sys.vhd"
+sha256 = "9bd88d998bf454e0c09b6c54093b1cd52d03443e55463f41197d979c796cf343"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/layer2_snes.v"
+to = "cores/snes/layer2_snes.v"
+sha256 = "8ee4eb7af9b03138f0e6e29767871dcf8276c1fdc673a1bcc8671bca156d39a6"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/mono/build_mono.tcl"
+to = "cores/snes/mono/build_mono.tcl"
+sha256 = "d592dbb008261cfddfde743f5755d74c35a265b4e3108b7a5035fc5161f776c7"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/CEGen.vhd"
+to = "cores/snes/rtl/CEGen.vhd"
+sha256 = "4044cc0704742c8a1c9bc79bcf474cc547475ffe33f99974bce0130ae4e8a1f7"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/COPYING"
+to = "cores/snes/rtl/COPYING"
+sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/CPU.vhd"
+to = "cores/snes/rtl/CPU.vhd"
+sha256 = "1f6efe35f33a2c04d58eb2af46e6df2ee7d9836d2fe401b9925507dd030a7cad"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/NOTICE"
+to = "cores/snes/rtl/NOTICE"
+sha256 = "ca9880114895043814989dadea12d82616a2e917b95d1efa7aee8a0538ba4825"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/SHA256SUMS"
+to = "cores/snes/rtl/SHA256SUMS"
+sha256 = "b5439cdbc04c8a4213a24aae88794538422bec0df37904c927c2622d8dd911a2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/SMP.vhd"
+to = "cores/snes/rtl/SMP.vhd"
+sha256 = "36546723bc183e8200af4ee7efd5bd2e295ca334d322d99bf1d1a27402a0efe0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/SNES.vhd"
+to = "cores/snes/rtl/SNES.vhd"
+sha256 = "a4e80934dc76cdbbb3ba3d1081c16833b1fa678f454676a36d4fdc0a1e6ea66e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/rtl/SWRAM.vhd"
+to = "cores/snes/rtl/SWRAM.vhd"
+sha256 = "5f037ef494ac6c321b91fcc648470450d8a1b73a8ad3bac48110ad421a847573"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/trx/snes_audio.v"
+to = "cores/snes/trx/snes_audio.v"
+sha256 = "4fa641f69784b26b6afebd7df7a030678aee89ff8c863045d80d44e67e1a8dbe"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/trx/snes_cch.v"
+to = "cores/snes/trx/snes_cch.v"
+sha256 = "5deeea959c2878cbdbb917ef7e42fde0b7a44e2bcb05423f9f79561788f75666"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/trx/snes_core.v"
+to = "cores/snes/trx/snes_core.v"
+sha256 = "1b03602b1198dee51df0bdd300d5274bc336b210c7c60c8458a611951c1fb7da"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/trx/snes_mem.v"
+to = "cores/snes/trx/snes_mem.v"
+sha256 = "d047efa4c20d15ea51e7facb02ba0633e02b046cb0e1ba896f7d0b10907abcca"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/trx/snes_pad.v"
+to = "cores/snes/trx/snes_pad.v"
+sha256 = "36687a8907087ed0fe1b91c761094b172a28205b34260c64fa3282c1e65273b8"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/trx/snes_pixw.v"
+to = "cores/snes/trx/snes_pixw.v"
+sha256 = "87fdad105e39b51c25ec0ab5e3d6e3a74609f448d0935dbd6fad9799c0669c40"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/snes/trx/snes_regs.v"
+to = "cores/snes/trx/snes_regs.v"
+sha256 = "6b8ba8b8385356dc8e4dc5e5da39a4f00097c572943ba5be8ac6576787663937"
+mode = "100644"
+
+[[source]]
+id = "sound-chips/sound-snes-dsp"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/sound-chips/sound-snes-dsp/DSP.vhd"
+to = "cores/snes/rtl/DSP.vhd"
+sha256 = "ff0c35228a636b8d8698005b071a5a1a28e52c0871d3cca6f3384f6c8082d922"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/sound-chips/sound-snes-dsp/DSP_PKG.vhd"
+to = "cores/snes/rtl/DSP_PKG.vhd"
+sha256 = "1377c8e4a1ff1c1dcb9bb673632fc83cf99be0bc7c851b7a45c0463188f6608a"
+mode = "100644"
+
+[[source]]
+id = "video-chips/video-snes-ppu"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/video-chips/video-snes-ppu/PPU.vhd"
+to = "cores/snes/rtl/PPU.vhd"
+sha256 = "03d0a9583fa87c35a19e10dadc0f8bf92eb3649ccdf5a605294e024455388725"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/video-chips/video-snes-ppu/PPU_PKG.vhd"
+to = "cores/snes/rtl/PPU_PKG.vhd"
+sha256 = "bf8ba2b9ef86a61a56b76d62bf6dfe29d37f6d7f75f04b324f340317a436c18b"
+mode = "100644"

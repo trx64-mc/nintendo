@@ -1,0 +1,31 @@
+# Provenance of NES and Super NES
+
+| Path | Source |
+|---|---|
+| `cores/nes/` | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) `cores/nes/` at commit `c086d4d7ab228ed04f967a069b6d9f789346a93e`: a plain copy, the history stays there. Written here: `core.toml`, `build.tcl`, `stage.toml`, `trx64.sources.toml`. Not taken: `mono/core.toml`, `mono/build.sh`, `mono/reports/` |
+| `cores/snes/` | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) `cores/snes/` at commit `c086d4d7ab228ed04f967a069b6d9f789346a93e`: a plain copy, the history stays there. Written here: `core.toml`, `build.tcl`, `stage.toml`, `trx64.sources.toml`. Not taken: `mono/core.toml`, `mono/build.sh`, `mono/reports/` |
+| `cores/common`, `tools/vivado_lib.tcl`, `vendor/gideon`, `vendor/icepi` | the files the cores' builds read there, same paths, same commit |
+| `tools/nes_area.sh`, `tools/nes_gen.py`, `tools/vendor_nes_mister.sh`, `tools/check_snes_tree.py`, `tools/snes_asm.py`, `tools/snes_audio_q.py`, `tools/snes_brr.py`, `tools/snes_dsp_fw.py`, `tools/snes_expect.py`, `tools/snes_gen.py`, `tools/vendor_snes.sh` | the core's generators and helpers, same paths, same commit |
+| `ci/`, `.github/`, `tools/` (the rest), `tests/`, `runners/`, `vivado/`, `docs/upstream/` | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) `ab7db40`, changed to build from this repository's own files; a folder with a `FROM` names its older source |
+| `contract/` | the port list of the host top from [trx64-mc/sdk-foundation](https://github.com/trx64-mc/sdk-foundation) |
+| the SDK, the build and emulator images | not in git: `sdk.pin` and `ci/images.env` name them by digest |
+
+Files that equal a file of the foundation's kit are listed in `trx64.sources.toml` and `cores/<id>/trx64.sources.toml` with the block, the original path
+and its SHA-256 (kit-0.1.0). `trx64mc-cli outdated` compares them with newer kits.
+
+## Notices of the third-party files
+
+- [cores/nes/mono/host/hdmi_enc/LICENSE-APACHE](cores/nes/mono/host/hdmi_enc/LICENSE-APACHE)
+- [cores/nes/mono/host/hdmi_enc/LICENSE-MIT](cores/nes/mono/host/hdmi_enc/LICENSE-MIT)
+- [cores/nes/rtl/COPYING](cores/nes/rtl/COPYING)
+- [cores/nes/rtl/NOTICE](cores/nes/rtl/NOTICE)
+- [cores/snes/mono/host/hdmi_enc/LICENSE-APACHE](cores/snes/mono/host/hdmi_enc/LICENSE-APACHE)
+- [cores/snes/mono/host/hdmi_enc/LICENSE-MIT](cores/snes/mono/host/hdmi_enc/LICENSE-MIT)
+- [cores/snes/rtl/COPYING](cores/snes/rtl/COPYING)
+- [cores/snes/rtl/NOTICE](cores/snes/rtl/NOTICE)
+- [vendor/gideon/LICENSE.txt](vendor/gideon/LICENSE.txt)
+- [vendor/gideon/VENDOR.md](vendor/gideon/VENDOR.md)
+- [vendor/icepi/LICENSE](vendor/icepi/LICENSE)
+- [vendor/icepi/ORIGIN.md](vendor/icepi/ORIGIN.md)
+- [vendor/icepi/hdmi/LICENSE-APACHE](vendor/icepi/hdmi/LICENSE-APACHE)
+- [vendor/icepi/hdmi/LICENSE-MIT](vendor/icepi/hdmi/LICENSE-MIT)

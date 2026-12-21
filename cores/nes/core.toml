@@ -1,0 +1,7 @@
+# The core's descriptor. Moved from TRX64U-MultiCore (PROVENANCE.md). The gateware's build variant is in build.tcl, not here.
+id           = "nes"
+name         = "Nintendo Entertainment System"
+version      = "0.2.0"
+experimental = true
+layer2_extra = ["av_hs", "av_vs", "av_cfg60"]
+icon         = "logo/icon.rgb565"

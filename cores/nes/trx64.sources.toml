@@ -1,0 +1,747 @@
+schema = 1
+
+[[source]]
+id = "cpus/cpu-t65"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/cpus/cpu-t65/variants/nes/T65.vhd"
+to = "cores/nes/rtl/t65/T65.vhd"
+sha256 = "52395e881ade8e7d99717d5082cdb5131a0711aaa2dea1fcf042014f6758d01b"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-t65/T65_ALU.vhd"
+to = "cores/nes/rtl/t65/T65_ALU.vhd"
+sha256 = "78981177465d777e54bc0fed6e71542503ef7ee1cf6ff2965bd980417000acf7"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-t65/variants/nes/T65_MCode.vhd"
+to = "cores/nes/rtl/t65/T65_MCode.vhd"
+sha256 = "315a59bc556fd9a69eae109ff84059b8d8db0ee29c74ebca55e8aa553345d4d1"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-t65/variants/nes/T65_Pack.vhd"
+to = "cores/nes/rtl/t65/T65_Pack.vhd"
+sha256 = "986f55ef2f35bfa54588bc936ee6a7499178b57d43bff8e66273d029e8009bf0"
+mode = "100644"
+
+[[source]]
+id = "host-platform/av-port"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/host-platform/av-port/avid_pins.xdc"
+to = "cores/nes/mono/avid_pins.xdc"
+sha256 = "d5e78300238d909cf343be5724167d5bad6ba4db2439155d8077e97d7c214eee"
+mode = "100644"
+
+[[source]]
+id = "host-platform/large-core-host"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/app_i2c.v"
+to = "cores/nes/mono/host/app_i2c.v"
+sha256 = "505afb25cf9d0824d61dce57192dd38a3b24cbb1a1df09eb97749b20144ffb7e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/app_input.v"
+to = "cores/nes/mono/host/app_input.v"
+sha256 = "1a2728b74605c52ed1497f11707268b378c55dbcee03a90c9184b4e621c51d06"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/av_rate.v"
+to = "cores/nes/mono/host/av_rate.v"
+sha256 = "177ce0001a5956a688c55cec105281b271b68503dbe06552d8473e6c51e499bb"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/av_rgb.v"
+to = "cores/nes/mono/host/av_rgb.v"
+sha256 = "429e46a4f436bad774273620fdd3ad4c56f2c1a007f8be433d015e90b2d6bd5a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bling_io.v"
+to = "cores/nes/mono/host/bling_io.v"
+sha256 = "eba3d176bdb815ed0e996c74f4ddc685ca8f55a5a3f5e472f0f26f081b3e5ead"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bling_keyboard.v"
+to = "cores/nes/mono/host/bling_keyboard.v"
+sha256 = "afe37d0ac7b18313cf40d1e3ec5c5889bd63b775f3410104f72d01379a472ee4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bootrom_pkg.vhd"
+to = "cores/nes/mono/host/bootrom_pkg.vhd"
+sha256 = "23af547c23e6bfdceda087c3f48fecf800be3b485dfb4701e706a3219a9ebd33"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/c64_text.v"
+to = "cores/nes/mono/host/c64_text.v"
+sha256 = "32d91c43e9d011f15c7e0fbe14bf07e7f5f841676f21398b2ce320584c63e9b2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/c64u_keyboard.v"
+to = "cores/nes/mono/host/c64u_keyboard.v"
+sha256 = "1e8d852d2ba4bc78be537b87b064dbed0713047317397ecdbf9210d5f29e5a9c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cache_cfg_pkg.vhd"
+to = "cores/nes/mono/host/cache_cfg_pkg.vhd"
+sha256 = "67a1cf45d1d470533ffa3534d001c92142c36011919759d2c5cbbdbdcb3978e9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cal_seq.v"
+to = "cores/nes/mono/host/cal_seq.v"
+sha256 = "c007f73250cd72b6850d894222d0891a62026883a5adead472fdb9026bc62236"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cart_fill.v"
+to = "cores/nes/mono/host/cart_fill.v"
+sha256 = "234c00a1e1e1e07312682477ab5afea643bc533e2ff6fcd97204d9aa645f201d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/case_leds.v"
+to = "cores/nes/mono/host/case_leds.v"
+sha256 = "22b0d1a93de85f2e23c0b3e5617790cb25cb42dea46575e161fecc7cbcebccba"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cdce_mode.v"
+to = "cores/nes/mono/host/cdce_mode.v"
+sha256 = "38c385347918ba079946873cb82d82e4cf99ab0ead4d08afc7ba58e51ba13512"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/con_ring.v"
+to = "cores/nes/mono/host/con_ring.v"
+sha256 = "64140e6e8d80a39f4bfaaaa767aa611987a495ccd8b8a5fa7559915269dcd4b3"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_ctrl.v"
+to = "cores/nes/mono/host/ddr2_ctrl.v"
+sha256 = "96814a264252bbd07cf2dec49b0b75f520907af2634877ee090160d0af51acad"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_lean.v"
+to = "cores/nes/mono/host/ddr2_lean.v"
+sha256 = "c58e7384237ccb9176aa84f06a2bf86a0ed2bf34f8e3640b546bdad5a9a64b87"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_pins.xdc"
+to = "cores/nes/mono/host/ddr2_pins.xdc"
+sha256 = "fe8a80feaaf6349cfcfdbb7e83547a1f07ecf922d25d9af7916515525546a691"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_port.v"
+to = "cores/nes/mono/host/ddr2_port.v"
+sha256 = "470bf676b4fe289cb9c4f7f651347d1f17b46a15b1a7ec6cd40a94f2289916fb"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/dfx_decouple.v"
+to = "cores/nes/mono/host/dfx_decouple.v"
+sha256 = "a41ee63ac2564793e0a5ed4d0c358dc8c1b1745d37128f50b6b6759f3a4fbda9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/esp_ctl.v"
+to = "cores/nes/mono/host/esp_ctl.v"
+sha256 = "e57b38bcf8c61a9c27fd2be1bd432cf0db8008218a737811c0bcc68ffe88b562"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/flash_gate.vhd"
+to = "cores/nes/mono/host/flash_gate.vhd"
+sha256 = "8e116d2031628c6610f268394d8ac33541f0a8a1c3d2b791798072080c685490"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/gideon_vhdl.tcl"
+to = "cores/nes/mono/host/gideon_vhdl.tcl"
+sha256 = "1ca451ab716e70bf6e4eb12950078b73813c9c943f1ca4734cfebf3d3ea60134"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/hdmi_enc/hdmi.v"
+to = "cores/nes/mono/host/hdmi_enc/hdmi.v"
+sha256 = "ea73b4f3edd0c4c5aa3b92205620342ba4568ac509ddc66f00164051051e49a6"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/nes/hdmi_enc/packet_picker.sv"
+to = "cores/nes/mono/host/hdmi_enc/packet_picker.sv"
+sha256 = "8689d1a9c65ae1a800a3ac215391297abf2d9e608061a80be4e0003e54ddd93c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/hdmi_modes.vh"
+to = "cores/nes/mono/host/hdmi_modes.vh"
+sha256 = "adbd0161c4b2753a779de42a67280326e3544b04c493b7e6fed600593d45d768"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/nes/hdmi_out.v"
+to = "cores/nes/mono/host/hdmi_out.v"
+sha256 = "bcead11e9faab2cebfce097fc09657716567620e91c3e0a79fcd2bdc242c8b9c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/hdmi_timing.v"
+to = "cores/nes/mono/host/hdmi_timing.v"
+sha256 = "7bdb192f5dec5bb8cb38058025882dc7401ad9b7c56e7805ee54a7b101ed190a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/i2s_out.v"
+to = "cores/nes/mono/host/i2s_out.v"
+sha256 = "a4e956a4c64ea7388944879b624320167744eb02ecb1fb7c8f69734a0e7f19bc"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/jtag_dbg.v"
+to = "cores/nes/mono/host/jtag_dbg.v"
+sha256 = "5562d6d760c1db985049915cb1b43ba89b0fba37e2eef8da7f81860d7c0870e9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mem/ovl_font12.mem"
+to = "cores/nes/mono/host/mem/ovl_font12.mem"
+sha256 = "a2e0a48430d58b6cd9b1af6e2095c83a5a2406c4d0516027faecfca052a2e3d4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mem/ovl_font8.mem"
+to = "cores/nes/mono/host/mem/ovl_font8.mem"
+sha256 = "73dd4f5861066a09dbdb1c7dc80ce8e5667374aac1e38ed6712ce144fd537aa4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mode_ctl.v"
+to = "cores/nes/mono/host/mode_ctl.v"
+sha256 = "c4de6fd49be113c941fa5a3685f42e0dcc5cd307de557ba81b16daf0c0a3ca6d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/nes/mode_req.v"
+to = "cores/nes/mono/host/mode_req.v"
+sha256 = "c1f229630d3c133da8befbb08874de9c24405c0591e9deb9d76a2997b24c097f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/nes/overlay.v"
+to = "cores/nes/mono/host/overlay.v"
+sha256 = "b481a17502405f718220c07363c788fa22a198cf4ac414ad8b945d2e99dac4df"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pal_ram.v"
+to = "cores/nes/mono/host/pal_ram.v"
+sha256 = "edfad4b74fb88e9c122f74d2359b11e69ca56a50e6ad6c956744656b6e1a37bd"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pins.xdc"
+to = "cores/nes/mono/host/pins.xdc"
+sha256 = "4285a41fb9db6ab860be263191ba739110a3cf20e22a16496595c2aa7957632f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pix_layer.v"
+to = "cores/nes/mono/host/pix_layer.v"
+sha256 = "8a6bd970465bdac750580fda1e0e9229c6748e00569881c0d01fbf26e72c5ab9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pktport_host.v"
+to = "cores/nes/mono/host/pktport_host.v"
+sha256 = "1992075a38a2f9641193fcfa67cc8d104e9df46955d24a6fe783d70312535809"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/portlock_clk.v"
+to = "cores/nes/mono/host/portlock_clk.v"
+sha256 = "9557a50c17396c6f9ae13413486ad33ff042e9ee558107f2d1e4e0e973ae7ba8"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pseudo_dpram_8x32_x7.vhd"
+to = "cores/nes/mono/host/pseudo_dpram_8x32_x7.vhd"
+sha256 = "dcd5b331c2c0928a24750e90a370a973f9d7a52410693286ca9da3c61b7201c1"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/reu_ddr_map.v"
+to = "cores/nes/mono/host/reu_ddr_map.v"
+sha256 = "79086cfb382b6cdb5242f674b4ad65ae072ebe446a5380cb4d32af68e0c029bf"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_dbg.v"
+to = "cores/nes/mono/host/rv_dbg.v"
+sha256 = "32579aa9737ea91b8bee0b72004a25b5d157701ccf98895d435c65861d07e5f5"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_dcache.vhd"
+to = "cores/nes/mono/host/rv_dcache.vhd"
+sha256 = "a1cdb64201875efe2f02c434002e6e0bf461706fb0fbf8d9cd49a488dc1b376d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_icache.vhd"
+to = "cores/nes/mono/host/rv_icache.vhd"
+sha256 = "6bdb07d1de94fa277d5a9a814c0f8718075ff06b816a49a347e97c49170d631e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rvlite_wrapper_dc.vhd"
+to = "cores/nes/mono/host/rvlite_wrapper_dc.vhd"
+sha256 = "28012962994c96b5426fe792929eb64468cd8990b183573dd0d49f35f215f3d9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/nes/top.v"
+to = "cores/nes/mono/host/top.v"
+sha256 = "b637d58ed3de5e945157a47b83924c98da334401a7c35adbacceb1742362a4d0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/trx_gain.v"
+to = "cores/nes/mono/host/trx_gain.v"
+sha256 = "fcd5d2eb97271b07cd1f69459ac0d71cbfab026778e744644537b7e093fde497"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/trx_tone.v"
+to = "cores/nes/mono/host/trx_tone.v"
+sha256 = "c705f7e9bf822a32804c871d649016b72d93aaab998b9aa980b423861b81121a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/uci_unit.vhd"
+to = "cores/nes/mono/host/uci_unit.vhd"
+sha256 = "705179702e4be82a2d0235d6c9cb1706f79dedadcdbab760fd7c1219e697fc2a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ui_buttons.v"
+to = "cores/nes/mono/host/ui_buttons.v"
+sha256 = "c275c19ecf8826bce31eb0a7e4cddd49ef3b7b4fc2124d188a1ef5055217bb03"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ultimate_sys.vhd"
+to = "cores/nes/mono/host/ultimate_sys.vhd"
+sha256 = "677c80f22174fa511322cb6657d806756ef0dd869930b0fef79963c00bd35a57"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_dpram.vhd"
+to = "cores/nes/mono/host/usb_dpram.vhd"
+sha256 = "a82bd587f45786ffffdc016840d1b388e74f1d5ad663d0d91f5d1089b4c37af0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_phy.v"
+to = "cores/nes/mono/host/usb_phy.v"
+sha256 = "edf86e3ce3ad9783da85f123a61ba31a3a3ba59403c67a730522e5c3bbf26a82"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_pins.xdc"
+to = "cores/nes/mono/host/usb_pins.xdc"
+sha256 = "a54bef36e0616d4a55b58e5838c1d909aca4e0110cead44879c516c1bd3a99e2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/vic_scaler.v"
+to = "cores/nes/mono/host/vic_scaler.v"
+sha256 = "256ffaa8d4cd613d603e058316ab82eb42959f03ff75958f09a402f026e28e6e"
+mode = "100644"
+
+[[source]]
+id = "memory-and-mappers/mapper-nes"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/variants/nes-gen/cart.sv"
+to = "cores/nes/gen/cart.sv"
+sha256 = "8ed9dbc6978e38391e903c2b476ce9ab4fa266535d79abccb8c197086a5fbf54"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/variants/nes-gen/MMC1.sv"
+to = "cores/nes/gen/mappers/MMC1.sv"
+sha256 = "e29bdd763d5f50146d3a9dcb1e3f69550791bb520910be299fd73a566af0ad2e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/variants/nes-gen/MMC2.sv"
+to = "cores/nes/gen/mappers/MMC2.sv"
+sha256 = "17f5a987d32d474e9c5f5601a53d081507c0a7c81a718b6e86f52c34f01d618b"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/variants/nes-gen/MMC3.sv"
+to = "cores/nes/gen/mappers/MMC3.sv"
+sha256 = "24d278e40539e91d1eb40ce73cc7e8cd9592d7c38fad41e01bb7dacf0c313616"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/variants/nes-gen/VRC.sv"
+to = "cores/nes/gen/mappers/VRC.sv"
+sha256 = "8a2d385c1bfeb14493df13c0eacc8cdb6596e9827a4f836d13c2487ed11dc727"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/variants/nes-gen/generic.sv"
+to = "cores/nes/gen/mappers/generic.sv"
+sha256 = "d40c88c591650f8224b3687ac7ebf5869e6764621d47b3a87e4279a828c82703"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/cart.sv"
+to = "cores/nes/rtl/cart.sv"
+sha256 = "7c269bc5de604ad2b902c7a0eb785834ae5f8bdd351f5ced17f97fde1196e5a2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/FDS.sv"
+to = "cores/nes/rtl/mappers/FDS.sv"
+sha256 = "2be09d8018cd375555d1b74fc446b973a14cb429fd3441c992cd73cd378ab010"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/JYCompany.sv"
+to = "cores/nes/rtl/mappers/JYCompany.sv"
+sha256 = "4ddb55416eb02746a81ec4f647a612b3660e3a775cb11f5d816721ed810db6b2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/MMC1.sv"
+to = "cores/nes/rtl/mappers/MMC1.sv"
+sha256 = "4cf523e08a824be0267913b5e4c883f1461d134dd9e84aa2414e945fcbba7418"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/MMC2.sv"
+to = "cores/nes/rtl/mappers/MMC2.sv"
+sha256 = "9801a0ab76f38bc138e991d6033f337bb03eb7b7b5613a41e87683561d77ba3a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/MMC3.sv"
+to = "cores/nes/rtl/mappers/MMC3.sv"
+sha256 = "0cf8f244d98f88b78cb08c9b390c55efd66187412212bdd7420845ce9e2a20af"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/MMC5.sv"
+to = "cores/nes/rtl/mappers/MMC5.sv"
+sha256 = "a2d129857f1c201464bc5d52498be4aa9a2e7f0dada976dcb616a512f0a919bd"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/Mapper99.sv"
+to = "cores/nes/rtl/mappers/Mapper99.sv"
+sha256 = "cb600febce913068d4adce7059a87c97aec11535c7011c12c976a91465ff5c9c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/Namco.sv"
+to = "cores/nes/rtl/mappers/Namco.sv"
+sha256 = "66885c44df9c3473101dbd6d43fff77cfc39477f5532f757cdb593ddbebd122c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/Sachen.sv"
+to = "cores/nes/rtl/mappers/Sachen.sv"
+sha256 = "1f66288ce35a13b4547397eec6794a1901e546d4d5384e69a831a51ddd47a680"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/Sunsoft.sv"
+to = "cores/nes/rtl/mappers/Sunsoft.sv"
+sha256 = "6dc43599b5c5f248d683ac9b00d26261f7bf2fcedd405ac03df9e792d4ccaec1"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/VRC.sv"
+to = "cores/nes/rtl/mappers/VRC.sv"
+sha256 = "6b56124cd90425a62669864920826d370daa885ab467e5e6166a2bde57b7f0cd"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/generic.sv"
+to = "cores/nes/rtl/mappers/generic.sv"
+sha256 = "af195fd82a7156912f138d269ac3930a78c167cdb898b5d80dbcc4b0153a4651"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/memory-and-mappers/mapper-nes/misc.sv"
+to = "cores/nes/rtl/mappers/misc.sv"
+sha256 = "adaad607007700eae6ea3666b377ef44da3cda51f9bff0540927f7a772e9a2e2"
+mode = "100644"
+
+[[source]]
+id = "reference-machines/ddt-mandelbrot"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/gtp_pins.xdc"
+to = "cores/nes/mono/host/gtp_pins.xdc"
+sha256 = "15c16bfc09b3312791c94c1538b62c471a3f7958920dc3ebafd0925eaff7edba"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/LICENSE-APACHE"
+to = "cores/nes/mono/host/hdmi_enc/LICENSE-APACHE"
+sha256 = "7c6c1ea9fbe1f376e2fc1ff4b0e5fe3f9896dd41f9fff101b7e69994a55f0d56"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/LICENSE-MIT"
+to = "cores/nes/mono/host/hdmi_enc/LICENSE-MIT"
+sha256 = "b39d2287911147fbe58a5a288aa0f2a38b4459575e168551c2a3e3853e01536d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/audio_clock_regeneration_packet.sv"
+to = "cores/nes/mono/host/hdmi_enc/audio_clock_regeneration_packet.sv"
+sha256 = "c07e7b7b928792464d69f34d41b56fec380d2c4829f66bd864db383a2f326464"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/auxiliary_video_information_info_frame.sv"
+to = "cores/nes/mono/host/hdmi_enc/auxiliary_video_information_info_frame.sv"
+sha256 = "67a76d1f52e149306115f67180874bdfd63cd64def86ea3bc8124f83cedd412d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/packet_assembler.sv"
+to = "cores/nes/mono/host/hdmi_enc/packet_assembler.sv"
+sha256 = "9345b3f303b4fed881a06856d62e43b93ba64376f50ca93165d0111e600ee822"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/tmds_channel.sv"
+to = "cores/nes/mono/host/hdmi_enc/tmds_channel.sv"
+sha256 = "24bc60b92e12b2b9b9ab1a5f52ef6785a3f582aa40f3771015c1ac46d1086d91"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_gtp.v"
+to = "cores/nes/mono/host/hdmi_gtp.v"
+sha256 = "d651cc7d8c165b14bf7767b19e3eee942b180bddf01df0c9f2f090bf20bdda0c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/tmds_rep.v"
+to = "cores/nes/mono/host/tmds_rep.v"
+sha256 = "e03eb52fc0bb63b5d80b1163e2ef1b9c6367ba2ce1dc3c3bec5cb70edfa12eed"
+mode = "100644"
+
+[[source]]
+id = "reference-machines/nes"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/gen/nes.v"
+to = "cores/nes/gen/nes.v"
+sha256 = "8495008103aee7e9e09cc1f336db7e9446bd2fc4d9cc34e36e38da5d8e3ab925"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/gen/regs_savestates.sv"
+to = "cores/nes/gen/regs_savestates.sv"
+sha256 = "c473bcea2d9b9ccc51132a06f5885ee4a3be276a836cd9c497bcca6b84097a95"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/gen/t65/t65_nes.v"
+to = "cores/nes/gen/t65/t65_nes.v"
+sha256 = "fb325ec68230f7f786484a82821c83616faae1bf5fdc8c0122abd4ad750f828f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/gen/t65/t65_nes.vhd.sha256"
+to = "cores/nes/gen/t65/t65_nes.vhd.sha256"
+sha256 = "4ecee05552e0fee14a0975dc087f2e3b57ec9e5285d9c9bc9475a3deaea7c346"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/layer2_nes.v"
+to = "cores/nes/layer2_nes.v"
+sha256 = "55079abb64eecb21e1b4c3ee7efb30c24168c69bd46b4e2dd6fb62d6b6da45e2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/mono/build_mono.tcl"
+to = "cores/nes/mono/build_mono.tcl"
+sha256 = "e046054e70f943abca27174e3d78e52cad4f02516cbaca2945cf5886138cbfb1"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/nes_timing.tcl"
+to = "cores/nes/nes_timing.tcl"
+sha256 = "df2d5f67099e5f796c7879bc1d1f60f48e1ef208efc5b449fd38851332b41915"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/rtl/COPYING"
+to = "cores/nes/rtl/COPYING"
+sha256 = "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/rtl/NOTICE"
+to = "cores/nes/rtl/NOTICE"
+sha256 = "905a28b64a4e9ce83ebcbfa861b93bfb7f939b20ee3358549b2302e08d9156e0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/rtl/SHA256SUMS"
+to = "cores/nes/rtl/SHA256SUMS"
+sha256 = "9d51302aef042a52f75f9da017abd49349c01b1f0451b5140f3d2639b605c928"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/rtl/nes.v"
+to = "cores/nes/rtl/nes.v"
+sha256 = "4ba9a57322f2f7ec81518cb4af35e878a229602e2a6edfa50145046c5363d410"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/rtl/regs_savestates.sv"
+to = "cores/nes/rtl/regs_savestates.sv"
+sha256 = "c473bcea2d9b9ccc51132a06f5885ee4a3be276a836cd9c497bcca6b84097a95"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_audio.v"
+to = "cores/nes/trx/nes_audio.v"
+sha256 = "83e326cc583f37c0ccc247f6ea78e4ab2931b5fa292706c458782ed3a846147e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_core.v"
+to = "cores/nes/trx/nes_core.v"
+sha256 = "c500230c84044d6a52cb760d4888893ac88043e385d57c4307bf41c80f727378"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_flags.v"
+to = "cores/nes/trx/nes_flags.v"
+sha256 = "358a55e46bf58f8811a4b006b8bfb8ac05133e608304f9f0305ff7b8d57e4b70"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_mem.v"
+to = "cores/nes/trx/nes_mem.v"
+sha256 = "23221e5d1a5ec2788204f6a4c242bf3185391c83f07ba976739186d98edfba72"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_pad.v"
+to = "cores/nes/trx/nes_pad.v"
+sha256 = "b8f95b2e9c9af94eb152abf566f50a645cc5cbd3d829c94f97812cd93a1d9498"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_pal.v"
+to = "cores/nes/trx/nes_pal.v"
+sha256 = "9c55b02cfaa0514c720989d874ee7dde631a0ea73b388ce03a4853c87a90406f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_pixw.v"
+to = "cores/nes/trx/nes_pixw.v"
+sha256 = "3f71a52605ae069346c7d51b9f4629cba387fa74d3f0f5a2cbe6dc91857c674b"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_regs.v"
+to = "cores/nes/trx/nes_regs.v"
+sha256 = "d8cc9d659811485b678487acb624f93bca97683135ea71b5f4af542200d5f07d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/nes/trx/nes_win.v"
+to = "cores/nes/trx/nes_win.v"
+sha256 = "23aec0c39baebf8176ce9c806ee55422002c752ca600883701d5ab8fd1076f97"
+mode = "100644"
+
+[[source]]
+id = "sound-chips/sound-nes-apu"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/sound-chips/sound-nes-apu/variants/nes-gen/apu.sv"
+to = "cores/nes/gen/apu.sv"
+sha256 = "ad37a05c1e485fbcd1887bd75a62dc13e1e61ce9e135fa339ba15827308b810f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/sound-chips/sound-nes-apu/apu.sv"
+to = "cores/nes/rtl/apu.sv"
+sha256 = "cfacee5f9491821e14600dd503ed97a0f3ac0d7a9602ebf0c61d597b8cc9bdf9"
+mode = "100644"
+
+[[source]]
+id = "video-chips/video-nes-ppu"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/video-chips/video-nes-ppu/variants/nes-gen/ppu.sv"
+to = "cores/nes/gen/ppu.sv"
+sha256 = "dc717e4fdcdb396116ff6a38cd3328d3ab760825e8c3fbed7f7a38ef640b7ff5"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/video-chips/video-nes-ppu/ppu.sv"
+to = "cores/nes/rtl/ppu.sv"
+sha256 = "fe57d56e28ec1cc117a961589f003faf54c4a56518f35494dc9476043cffdf31"
+mode = "100644"
