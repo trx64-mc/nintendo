@@ -470,5 +470,61 @@ int main()
         CHECK(strstr(m, "63636 frames") != 0 && strstr(m, "reaches the host") != 0);
         CHECK(snes_desc.ntasks == 5 && !strcmp(snes_desc.tasks[2].op, "snes.sound") && !strcmp(snes_desc.tasks[3].op, "menu.pad_map_1") && !strcmp(snes_desc.tasks[4].op, "menu.pad_map_2"));
     }
+    // --- a second game after the first (board report 2026-12-22, issue 428): what the machine can read after "1 MiB LoROM without RAM, then 512 KiB LoROM with 2 KiB battery RAM"
+    // is what it can read after the second game alone, in the registers and in the window; the same after the application starts again over the window the first run left
+    // (Reload Core keeps the DDR2). The images are made here (the headers and sizes of the two games; no game data).
+    {
+        auto view = [&](SnesRig &r, std::vector<uint8_t> &out) {
+            out.clear();
+            for (uint32_t reg : { SNES_CTRL, SNES_SYSTEM, SNES_ROM_TYPE, SNES_CART_BASE, SNES_CART_BASE + 1, SNES_CART_BASE + 2, SNES_CART_BASE + 3 }) out.push_back(r.io.regs[reg]);
+            for (uint32_t i = 0; i < 3; i++) out.push_back(r.io.regs[SNES_ROM_MASK + i]);
+            for (uint32_t i = 0; i < 3; i++) out.push_back(r.io.regs[SNES_RAM_MASK + i]);
+            uint32_t rmask = rd24(r, SNES_ROM_MASK), bmask = rd24(r, SNES_RAM_MASK);
+            out.insert(out.end(), r.io.ddr.begin() + SNES_W_ROM, r.io.ddr.begin() + SNES_W_ROM + rmask + 1);
+            out.insert(out.end(), r.io.ddr.begin() + SNES_W_WRAM, r.io.ddr.begin() + SNES_W_WRAM + SNES_WRAM_BYTES);
+            out.insert(out.end(), r.io.ddr.begin() + SNES_W_BSRAM, r.io.ddr.begin() + SNES_W_BSRAM + bmask + 1);
+        };
+        for (int variant = 0; variant < 3; variant++) {                       // 0: no save file yet, 1: the save file of an earlier run, 2: a copier header on the second image
+            FakeFs fs;
+            auto plok = image(0x100000, 0x00, 0x0A, 0x00, 0x02, "PLOK TEST");                      // 1 MiB LoROM, no RAM, a PAL country
+            auto fz = image(0x80000, 0x02, 0x09, 0x01, 0x01, "F-ZERO TEST");                      // 512 KiB LoROM, 2 KiB battery RAM, NTSC
+            if (variant == 2) fz.insert(fz.begin(), 512, 0);
+            for (size_t i = 0; i < plok.size(); i++) plok[i] ^= 0x5A;                               // not the second image's bytes where the first's rest stays
+            plok[SNES_HDR_LO + 0x15] = 0x20; plok[SNES_HDR_LO + 0x16] = 0x00; plok[SNES_HDR_LO + 0x17] = 0x0A; plok[SNES_HDR_LO + 0x18] = 0x00; plok[SNES_HDR_LO + 0x19] = 0x02;
+            fs.put("/sd/games/plok.sfc", plok);
+            fs.put("/sd/games/fzero.sfc", fz);
+            if (variant == 1) {
+                std::vector<uint8_t> sav(0x800);
+                for (size_t i = 0; i < sav.size(); i++) sav[i] = (uint8_t)(i * 3 + 1);
+                fs.put("/sd/cores/snes/saves/fzero.srm", sav);
+            }
+            std::vector<uint8_t> alone, after, again;
+            {
+                SnesRig r(&fs);
+                CHECK_EQ(run(r, "/sd/games/fzero.sfc"), OPE_OK);
+                view(r, alone);
+            }
+            std::vector<uint8_t> window;
+            {
+                SnesRig r(&fs);
+                CHECK_EQ(run(r, "/sd/games/plok.sfc"), OPE_OK);
+                CHECK_EQ(r.io.regs[SNES_SYSTEM] & SNES_SYS_PAL, SNES_SYS_PAL);
+                r.io.ddr[SNES_W_BSRAM + 0x30] = 0x99;                          // whatever the machine left in the battery RAM area
+                r.io.ddr[SNES_W_WRAM + 0x1234] = 0x77;
+                CHECK_EQ(run(r, "/sd/games/fzero.sfc"), OPE_OK);
+                CHECK_EQ(r.io.regs[SNES_SYSTEM] & SNES_SYS_PAL, 0);
+                view(r, after);
+                window = r.io.ddr;
+            }
+            {
+                SnesRig r(&fs);                                                  // the application starts again, the window is what the last run left
+                r.io.ddr = window;
+                CHECK_EQ(run(r, "/sd/games/fzero.sfc"), OPE_OK);
+                view(r, again);
+            }
+            CHECK(alone == after);
+            CHECK(alone == again);
+        }
+    }
     DONE("snes");
 }
