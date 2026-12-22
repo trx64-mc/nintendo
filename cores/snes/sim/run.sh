@@ -5,7 +5,7 @@
 # sim/snes_mem_ref.v that is never late); a mode that runs both compares what they leave (WRAM, video RAM, audio RAM, the picture): equal = the caches and the
 # stall are transparent (S2).
 #   sh cores/snes/sim/run.sh [mode ...]        default: all modes; SNES_REBUILD=1 rebuilds the binaries
-#   modes: boot  mvn  mem  video (S5: known pixels in the frame buffer)  pad (S8: the buttons in $4218..$421B)  padapp (T156: the application's pad registers)  padmod (T156: tb_pad.v, all twelve buttons)  audio (a voice reaches audio_l/r: stub and the application's real boot ROM; the register block's peaks PEAK_DSP / PEAK_OUT / HANDS must agree with the port)  audio_q (1 kHz resampling quality)
+#   modes: boot  mvn  swap (a second cartridge after the first, issue 428)  mem  video (S5: known pixels in the frame buffer)  pad (S8: the buttons in $4218..$421B)  padapp (T156: the application's pad registers)  padmod (T156: tb_pad.v, all twelve buttons)  audio (a voice reaches audio_l/r: stub and the application's real boot ROM; the register block's peaks PEAK_DSP / PEAK_OUT / HANDS must agree with the port)  audio_q (1 kHz resampling quality)
 #   dsp (T218: the DSP-n coprocessor runs a firmware written through the register block: data ROM words 5, 1023, 0 and the program's words 2046/2047 through the 3 byte / 2 byte split)  brr (the S-DSP BRR decoder, filters 0..3, against tools/snes_brr.py)  dsplog (measurement: ENV of a voice per S-DSP sample)
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
@@ -140,6 +140,26 @@ for m in $modes; do
       [ "$got" != "$want" ] || echo "SNES PASS dsp: the chip ran the firmware written by the register block (data ROM words 5, 1023, 0; program words 2046, 2047: $got)"
       ;;
     mvn)  both mvn 60 1 || rc=1;;
+    swap) # a second cartridge on the same bitstream (issue 428): program 2 (512 KiB, battery RAM, NTSC) alone, and after program 1 (1 MiB, PAL, sound program running) with the
+          # application's hold sequence in between; what program 2 reads (the registers, the boot ROM handshake, NMI, battery RAM, DMA, video RAM) must be the same. $4210 / $213F bit 7
+          # follow the free running raster of the S-PPU (not reset by the machine's reset) and are compared without those bits.
+      d=$here/build/obj_swap; mkdir -p "$d"
+      mk_spc_real
+      python3 "$root/tools/snes_asm.py" "$here/prog/swap1.s" "$here/build/swap1.sfc"
+      python3 "$root/tools/snes_asm.py" "$here/prog/swap2.s" "$here/build/swap2.sfc"
+      python3 -c "import sys; d=open(sys.argv[1],'rb').read(); open(sys.argv[1],'wb').write(d+bytes(0x100000-len(d)))" "$here/build/swap1.sfc"
+      if [ ! -x "$d/Vtb_swap" ] || [ -n "$SNES_REBUILD" ]; then
+        nice -n 15 verilator --binary --timing --trace -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD -j 2 --top-module tb_swap -Mdir "$d" --x-assign 0 --x-initial 0 \
+          "$here/tb_swap.v" "$here/ddr2_model.v" $src > "$d/build.log" 2>&1 || { tail -30 "$d/build.log"; echo "SNES FAIL build"; rc=1; continue; }
+      fi
+      "$d/Vtb_swap" +IPL="$here/build/spc_real.bin" +ROM2="$here/build/swap2.sfc" +MS=150 > "$here/build/swap_alone.log" 2>&1 || true
+      "$d/Vtb_swap" +IPL="$here/build/spc_real.bin" +ROM1="$here/build/swap1.sfc" +PAL1 +ROM2="$here/build/swap2.sfc" +MS=150 > "$here/build/swap_after.log" 2>&1 || true
+      for f in alone after; do grep -q "^SNES PASS swap" "$here/build/swap_$f.log" || { rc=1; echo "SNES FAIL swap: program 2 $f did not finish"; }; done
+      grep -h "SNES rams\|SNES FAIL clear" "$here/build/swap_alone.log" "$here/build/swap_after.log" || true
+      ! grep -q "^SNES FAIL clear" "$here/build/swap_alone.log" "$here/build/swap_after.log" || rc=1
+      norm() { grep "^SNES r " "$here/build/swap_$1.log" | python3 -c "import sys; t=sys.stdin.read().split(); t[4]='%02x' % (int(t[4],16)&0x7F) if len(t)>4 else ''; t[2]='%02x' % (int(t[2],16)&0x7F); print(' '.join(t[:29]))"; }
+      a=$(norm alone); b=$(norm after)
+      if [ -n "$a" ] && [ "$a" = "$b" ]; then echo "SNES PASS swap: program 2 reads the same alone and after program 1 ($a)"; else rc=1; echo "SNES FAIL swap: alone '$a', after '$b'"; fi;;
     video) both video 200 2 || rc=1;;
     pad)  PADARG=+PAD both pad 200 1 || rc=1;;
     padapp) PADARG=+APPPAD EXPECT_PAD="50 a1 a0 18" both pad 200 1 || rc=1;;       # T156 S2: the application's registers, through the S-CPU's $4218..$421B
