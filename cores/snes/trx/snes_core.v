@@ -153,8 +153,18 @@ module snes_core #(
         pal_q <= sys_cfg[0]; blend_q <= ~sys_cfg[1]; dspf_q <= sys_cfg[2];
         type_q <= rom_type; rmask_q <= rom_mask; bmask_q <= ram_mask; rtc_q <= rtc;
     end
-    reg         mrst_q = 1'b1;                       // the machine's reset input: rst_r, or the cache flush
-    always @(posedge cpu_clk) mrst_q <= rst_r | fl_busy;
+    // The video RAM and the audio RAM are cleared when the app's reset request comes, as SNES.sv does at a cartridge's load ("clear the RAM on loading"): block RAM keeps its contents over
+    // every reset, and a second game would find the first one's data there (issue 428). 65536 ticks, 3 ms; the machine stays in reset until it is done. The register changes on a tick only
+    // and its name puts it among the enable-clocked cells of core_timing.tcl.
+    reg  [16:0] vram1_clr = 17'd0;                   // b16: clearing; b15:0: the address
+    reg         vram1_clr_r = 1'b0;                  // the request at the last tick
+    always @(posedge cpu_clk) if (ce) begin
+        vram1_clr_r <= rst_m;
+        if (rst_m && !vram1_clr_r) vram1_clr <= 17'h10000;
+        else if (vram1_clr[16]) vram1_clr <= (&vram1_clr[15:0]) ? 17'd0 : vram1_clr + 17'd1;
+    end
+    reg         mrst_q = 1'b1;                       // the machine's reset input: rst_r, the cache flush or the clear
+    always @(posedge cpu_clk) mrst_q <= rst_r | fl_busy | vram1_clr[16];
 
     // ---------------------------------------------------------------- the machine
     wire [23:0] rom_addr;
@@ -204,14 +214,19 @@ module snes_core #(
     (* ram_style = "block" *) reg [7:0] aram  [0:65535] /*verilator public_flat_rw*/;
     reg [7:0] vram1_q = 8'd0, vram2_q = 8'd0, aram_qr = 8'd0;
     reg       vrd_d = 1'b1;
+    wire        clr = vram1_clr[16];
+    wire        vr1_we = clr | ~vram_wra_n, vr2_we = clr | ~vram_wrb_n, ar_we = clr | (~aram_ce_n & ~aram_we_n);
+    wire [14:0] vr1_a = clr ? vram1_clr[14:0] : vram_aa[14:0], vr2_a = clr ? vram1_clr[14:0] : vram_ab[14:0];
+    wire [15:0] ar_a = clr ? vram1_clr[15:0] : aram_addr;
+    wire [7:0]  vr1_d = vram_dao & {8{~clr}}, vr2_d = vram_dbo & {8{~clr}}, ar_d = aram_d & {8{~clr}};
     always @(posedge cpu_clk) if (ce) begin
-        if (!vram_wra_n) begin vram1[vram_aa[14:0]] <= vram_dao; vram1_q <= vram_dao; end else vram1_q <= vram1[vram_aa[14:0]];
+        if (vr1_we) begin vram1[vr1_a] <= vr1_d; vram1_q <= vr1_d; end else vram1_q <= vram1[vr1_a];
     end
     always @(posedge cpu_clk) if (ce) begin
-        if (!vram_wrb_n) begin vram2[vram_ab[14:0]] <= vram_dbo; vram2_q <= vram_dbo; end else vram2_q <= vram2[vram_ab[14:0]];
+        if (vr2_we) begin vram2[vr2_a] <= vr2_d; vram2_q <= vr2_d; end else vram2_q <= vram2[vr2_a];
     end
     always @(posedge cpu_clk) if (ce) begin
-        if (!aram_ce_n && !aram_we_n) begin aram[aram_addr] <= aram_d; aram_qr <= aram_d; end else aram_qr <= aram[aram_addr];
+        if (ar_we) begin aram[ar_a] <= ar_d; aram_qr <= ar_d; end else aram_qr <= aram[ar_a];
     end
     always @(posedge cpu_clk) if (ce) vrd_d <= vram_rd_n;
     // SNES.sv: the PPU reads 0xFF when it did not ask for the byte in this clock and the one before

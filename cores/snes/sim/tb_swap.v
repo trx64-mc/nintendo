@@ -69,6 +69,14 @@ module tb_swap;
     always @(posedge cpu_clk) clocks <= clocks + 1;
 
     integer loads = 0, snap_at = 0;
+    function integer rams_used(input integer dummy);
+        integer q;
+        begin
+            rams_used = 0;
+            for (q = 0; q < 32768; q = q + 1) rams_used = rams_used + (dut.vram1[q] != 8'h00) + (dut.vram2[q] != 8'h00);
+            for (q = 0; q < 65536; q = q + 1) rams_used = rams_used + (dut.aram[q] != 8'h00);
+        end
+    endfunction
     reg snap_done = 1'b0;
     reg armed = 1'b0;
     // the application's start of a cartridge (cores/snes/app/lib/snes.cc snes_run, snes_init, boot_finish)
@@ -79,6 +87,7 @@ module tb_swap;
             if (fd == 0) begin $display("SNES FAIL cannot open the image"); $finish; end
             imgn = $fread(img, fd);
             $fclose(fd);
+            if (loads == 1) $display("SNES rams of the first program: %0d bytes not zero", rams_used(0));
             cw_wr(17'h0A0, 8'h01);                                    // hold
             for (i = 0; i < 64; i = i + 1) begin cw_wr(17'h100 + i, ipl[i]); repeat (200) @(posedge cpu_clk); end   // 2 us a byte
             cw_wr(17'h0D0, 8'h00); cw_wr(17'h0D1, 8'h00); cw_wr(17'h0D2, 8'h00); cw_wr(17'h0D3, 8'h01);   // CART_BASE 0x01000000
@@ -91,6 +100,8 @@ module tb_swap;
             if (bmask != 0) for (i = 0; i <= bmask; i = i + 1) put_byte(32'h820000 + i, bsfill);
             cw_wr(17'h0A1, pal ? 8'h01 : 8'h00);                      // SYSTEM
             armed = (loads == snap_at);
+            n = rams_used(0);                                         // issue 428: the video RAM and the audio RAM are clear, as after the power-up
+            $display("SNES %s clear: %0d bytes of the video and audio RAM are not zero at the release", n == 0 ? "PASS" : "FAIL", n);
             cw_wr(17'h0A0, 8'h00);                                    // release
         end
     endtask

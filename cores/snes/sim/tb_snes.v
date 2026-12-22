@@ -174,23 +174,6 @@ module tb_snes;
         n = $fread(ipl, fd);
         $fclose(fd);
         for (i = 0; i < 8388608; i = i + 1) if (img[i] != 8'h00) put_byte(i, img[i]);
-        if ($test$plusargs("AUDIO")) begin                            // the sample directory at $0200 and one looping BRR block at $0300 (the boot stub plays it)
-            dut.aram[16'h0200] = 8'h00; dut.aram[16'h0201] = 8'h03; dut.aram[16'h0202] = 8'h00; dut.aram[16'h0203] = 8'h03;
-            dut.aram[16'h0300] = 8'hC3;
-            for (i = 1; i < 9; i = i + 1) dut.aram[16'h0300 + i] = 8'h78;
-            if ($value$plusargs("BRR=%s", fname)) begin               // four BRR blocks, filter 0..3 (tools/snes_brr.py gen), the loop back to the first
-                fd = $fopen(fname, "rb");
-                n = $fread(img, fd);
-                $fclose(fd);
-                for (i = 0; i < 36; i = i + 1) dut.aram[16'h0300 + i] = img[i];
-            end
-            if ($test$plusargs("DC")) for (i = 1; i < 9; i = i + 1) dut.aram[16'h0300 + i] = 8'h77;   // a constant 0x3800: the envelope shows in the output
-            if ($test$plusargs("SINE")) begin                         // one period of a sine in 16 samples (range 12, filter 0, nibbles -7..7), looping
-                dut.aram[16'h0300] = 8'hC3;
-                dut.aram[16'h0301] = 8'h03; dut.aram[16'h0302] = 8'h56; dut.aram[16'h0303] = 8'h76; dut.aram[16'h0304] = 8'h53;
-                dut.aram[16'h0305] = 8'h0D; dut.aram[16'h0306] = 8'hBA; dut.aram[16'h0307] = 8'h9A; dut.aram[16'h0308] = 8'hBD;
-            end
-        end
         repeat (50) @(posedge cpu_clk);
         sys_rst = 0; ui_rst = 0;
         repeat (20) @(posedge cpu_clk);
@@ -214,6 +197,24 @@ module tb_snes;
         if ($test$plusargs("APPPAD")) begin                           // T156 (named so: $test$plusargs matches by prefix and "PAD" would be true for +PADAPP): the application's USB pads, written the way it writes them (low byte, then the high byte that commits)
             cw_wr(17'h0F4, 8'h85); cw_wr(17'h0F5, 8'h0A);             // PAD1 = $0A85: B Select Right X R
             cw_wr(17'h0F6, 8'h18); cw_wr(17'h0F7, 8'h05);             // PAD2 = $0518: Start Up A L
+        end
+        if ($test$plusargs("AUDIO")) begin                            // the sample directory at $0200 and one looping BRR block at $0300 (the boot stub plays it)
+            while (dut.vram1_clr[16] || !dut.vram1_clr_r) @(posedge cpu_clk);      // issue 428: the clear at the reset request comes first
+            dut.aram[16'h0200] = 8'h00; dut.aram[16'h0201] = 8'h03; dut.aram[16'h0202] = 8'h00; dut.aram[16'h0203] = 8'h03;
+            dut.aram[16'h0300] = 8'hC3;
+            for (i = 1; i < 9; i = i + 1) dut.aram[16'h0300 + i] = 8'h78;
+            if ($value$plusargs("BRR=%s", fname)) begin               // four BRR blocks, filter 0..3 (tools/snes_brr.py gen), the loop back to the first
+                fd = $fopen(fname, "rb");
+                n = $fread(img, fd);
+                $fclose(fd);
+                for (i = 0; i < 36; i = i + 1) dut.aram[16'h0300 + i] = img[i];
+            end
+            if ($test$plusargs("DC")) for (i = 1; i < 9; i = i + 1) dut.aram[16'h0300 + i] = 8'h77;   // a constant 0x3800: the envelope shows in the output
+            if ($test$plusargs("SINE")) begin                         // one period of a sine in 16 samples (range 12, filter 0, nibbles -7..7), looping
+                dut.aram[16'h0300] = 8'hC3;
+                dut.aram[16'h0301] = 8'h03; dut.aram[16'h0302] = 8'h56; dut.aram[16'h0303] = 8'h76; dut.aram[16'h0304] = 8'h53;
+                dut.aram[16'h0305] = 8'h0D; dut.aram[16'h0306] = 8'hBA; dut.aram[16'h0307] = 8'h9A; dut.aram[16'h0308] = 8'hBD;
+            end
         end
         cw_wr(17'h0A0, 8'h00);                                        // release
         if ($test$plusargs("GAME")) begin

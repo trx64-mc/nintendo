@@ -155,6 +155,8 @@ for m in $modes; do
       "$d/Vtb_swap" +IPL="$here/build/spc_real.bin" +ROM2="$here/build/swap2.sfc" +MS=150 > "$here/build/swap_alone.log" 2>&1 || true
       "$d/Vtb_swap" +IPL="$here/build/spc_real.bin" +ROM1="$here/build/swap1.sfc" +PAL1 +ROM2="$here/build/swap2.sfc" +MS=150 > "$here/build/swap_after.log" 2>&1 || true
       for f in alone after; do grep -q "^SNES PASS swap" "$here/build/swap_$f.log" || { rc=1; echo "SNES FAIL swap: program 2 $f did not finish"; }; done
+      grep -h "SNES rams\|SNES FAIL clear" "$here/build/swap_alone.log" "$here/build/swap_after.log" || true
+      ! grep -q "^SNES FAIL clear" "$here/build/swap_alone.log" "$here/build/swap_after.log" || rc=1
       norm() { grep "^SNES r " "$here/build/swap_$1.log" | python3 -c "import sys; t=sys.stdin.read().split(); t[4]='%02x' % (int(t[4],16)&0x7F) if len(t)>4 else ''; t[2]='%02x' % (int(t[2],16)&0x7F); print(' '.join(t[:29]))"; }
       a=$(norm alone); b=$(norm after)
       if [ -n "$a" ] && [ "$a" = "$b" ]; then echo "SNES PASS swap: program 2 reads the same alone and after program 1 ($a)"; else rc=1; echo "SNES FAIL swap: alone '$a', after '$b'"; fi;;
