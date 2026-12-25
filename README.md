@@ -4,8 +4,8 @@ The Nintendo Entertainment System and the Super Nintendo for TRX64U MultiCore on
 
 | Core | Folder | Version |
 |---|---|---|
-| Nintendo Entertainment System | `cores/nes/` | 0.2.0 |
-| Super Nintendo | `cores/snes/` | 0.2.0 |
+| Nintendo Entertainment System | `cores/nes/` | 0.3.0 |
+| Super Nintendo | `cores/snes/` | 0.3.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: experimental.
 
