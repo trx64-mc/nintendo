@@ -2,6 +2,7 @@
 id           = "nes"
 name         = "Nintendo Entertainment System"
 version      = "0.3.0"
+parts        = ["t50", "t100"]
 experimental = true
 layer2_extra = ["av_hs", "av_vs", "av_cfg60"]
 icon         = "logo/icon.rgb565"
