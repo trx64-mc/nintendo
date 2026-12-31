@@ -42,5 +42,5 @@ nesapp run nes_baserows test_baserows.cc $NESA
 RARGS="$T/bundles" nesapp run nes_libscan test_libscan.cc libload.cc screensvc.cc libmenu.cc libscan.cc board.cc $NESA
 CARGS="$BUN/desc_places.bin" RARGS="$BUN/desc_places.bin" nesapp run nes_uiplace test_uiplace.cc $NESA
 RARGS="$BUN/desc_cut.bin" nesapp run nes_keywalk test_keywalk.cc libfiles.cc instfiles.cc instcore.cc $NESA     # the NES's menu and the record menu over it: golden/keywalk_nes.txt, ids_nes.txt
-nesapp run nes_uicover test_uicover.cc uiapp.cc libfiles.cc $SVC $NESA                                                  # every row, setting value and operation of its declaration over the API
+nesapp run nes_uicover test_uicover.cc uiapp.cc appdlg.cc libfiles.cc $SVC $NESA                                                  # every row, setting value and operation of its declaration over the API
 RARGS="$BUN/desc_cut.bin" nesapp run nes_cut test_cut.cc libload.cc screensvc.cc libmenu.cc libfiles.cc $NESA

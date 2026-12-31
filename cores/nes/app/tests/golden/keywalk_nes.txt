@@ -34,21 +34,21 @@ Nintendo Entertainment System F1/drive s15 59 316c8c47
 Nintendo Entertainment System F1/drive s16 59 6d2463d5
 Nintendo Entertainment System F3/browse s0 59 a4a10999
 Nintendo Entertainment System F3/browse s1 59 07acdcfe
-Nintendo Entertainment System F3/browse s2 59 67e5901f
+Nintendo Entertainment System F3/browse s2 59 9774d41d
 Nintendo Entertainment System F3/browse s3 59 07acdcfe
 Nintendo Entertainment System F3/browse s4 59 19625043
-Nintendo Entertainment System F3/browse s5 59 19625043
-Nintendo Entertainment System F3/browse s6 59 07acdcfe
-Nintendo Entertainment System F3/browse s7 59 2e3dfed7
-Nintendo Entertainment System F3/browse s8 59 2ced0551
-Nintendo Entertainment System F3/browse s9 59 fb2e273d
-Nintendo Entertainment System F3/browse s10 59 ab5aaf57
-Nintendo Entertainment System F3/browse s11 59 ad8c799c
-Nintendo Entertainment System F3/browse s12 59 1ff2fa47
-Nintendo Entertainment System F3/browse s13 59 d346ad18
-Nintendo Entertainment System F3/browse s14 59 0b26056a
+Nintendo Entertainment System F3/browse s5 59 080ad89e
+Nintendo Entertainment System F3/browse s6 59 fd87d0b6
+Nintendo Entertainment System F3/browse s7 59 06bba019
+Nintendo Entertainment System F3/browse s8 59 8fd216cf
+Nintendo Entertainment System F3/browse s9 59 e0a2649e
+Nintendo Entertainment System F3/browse s10 59 189b3c0c
+Nintendo Entertainment System F3/browse s11 59 1a389aa1
+Nintendo Entertainment System F3/browse s12 59 955a14ae
+Nintendo Entertainment System F3/browse s13 59 0e79b584
+Nintendo Entertainment System F3/browse s14 59 e3018f83
 Nintendo Entertainment System F3/browse s15 59 a6f2d29c
-Nintendo Entertainment System F3/browse s16 59 9555a999
+Nintendo Entertainment System F3/browse s16 59 be76ec55
 Nintendo Entertainment System F5/settings s0 59 c7f407f1
 Nintendo Entertainment System F5/settings s1 59 1321a223
 Nintendo Entertainment System F5/settings s2 59 2052fb10
@@ -153,21 +153,21 @@ Record Core F1/monitor s15 59 0c047e57
 Record Core F1/monitor s16 59 0c047e57
 Record Core F3/browse s0 59 c9d0fbbe
 Record Core F3/browse s1 59 3e20d2a1
-Record Core F3/browse s2 59 bc1db664
+Record Core F3/browse s2 59 f1e1f04c
 Record Core F3/browse s3 59 3e20d2a1
 Record Core F3/browse s4 59 dde2ee08
-Record Core F3/browse s5 59 dde2ee08
-Record Core F3/browse s6 59 3e20d2a1
+Record Core F3/browse s5 59 17d62e9e
+Record Core F3/browse s6 59 5007c198
 Record Core F3/browse s7 59 630fdaee
-Record Core F3/browse s8 59 8ea146e6
-Record Core F3/browse s9 59 405cdc3a
-Record Core F3/browse s10 59 73690ce0
-Record Core F3/browse s11 59 abb4a759
-Record Core F3/browse s12 59 c5037da4
-Record Core F3/browse s13 59 c3411994
-Record Core F3/browse s14 59 0b6ae3cc
+Record Core F3/browse s8 59 deb48d9e
+Record Core F3/browse s9 59 2c6cdfba
+Record Core F3/browse s10 59 ad57a02e
+Record Core F3/browse s11 59 d48619a3
+Record Core F3/browse s12 59 9e7ee640
+Record Core F3/browse s13 59 0962db14
+Record Core F3/browse s14 59 8360f5a4
 Record Core F3/browse s15 59 da5a71da
-Record Core F3/browse s16 59 3e20d2a1
+Record Core F3/browse s16 59 a6733365
 Record Core F5/settings s0 59 f9f36114
 Record Core F5/settings s1 59 39a3f6e1
 Record Core F5/settings s2 59 b1968637
@@ -190,7 +190,7 @@ Record Core F7/settings s1 59 ceef21fe
 Record Core F7/settings s2 59 aee98b8b
 Record Core F7/settings s3 59 0cde3158
 Record Core F7/settings s4 59 eb362f43
-Record Core F7/settings s5 59 006fc734
+Record Core F7/settings s5 59 42f0c3c9
 Record Core F7/settings s6 59 fbe7d946
 Record Core F7/settings s7 59 1c3aded1
 Record Core F7/settings s8 59 7df78918

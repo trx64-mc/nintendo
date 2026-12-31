@@ -43,4 +43,4 @@ snesapp control mme_snes_fail snes.cc 's/^        mount_notify(c, 0); *\/\/ the 
 snesapp control mme_engine_eject mediamounts.cc 's/        return c->desc->mount_slots->eject(c, idx - nwin(c) - nsec(c), msg, msglen);/        return 1;/' $SNESM
 # T192.3 S6 / S15: every key of its menu against its golden (golden/keywalk_snes.txt, ids_snes.txt) and its declaration over the API
 snesapp run snes_keywalk test_keywalk.cc libfiles.cc instfiles.cc instcore.cc $SNESD
-snesapp run snes_uicover test_uicover.cc uiapp.cc libfiles.cc $SVC $SNESD
+snesapp run snes_uicover test_uicover.cc uiapp.cc appdlg.cc libfiles.cc $SVC $SNESD
