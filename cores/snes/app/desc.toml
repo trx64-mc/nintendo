@@ -133,3 +133,38 @@ output = "registers"
 regs = ["sn_pad.pad1", "sn_pad.pad2"]
 buttons = ["B", "Y", "Select", "Start", "Up", "Down", "Left", "Right", "A", "X", "L", "R"]
 default = ["face_bottom", "face_left", "select", "start", "up", "down", "left", "right", "face_right", "face_top", "l", "r"]
+
+# ---- what a client of the running core shows (T389 D10, D11; record 12 of the .cor): the status panels and the words of the core's own operations
+[[panel]]
+title = "CARTRIDGE"
+rows = [
+  { label = "Loaded", state = "snes.cartridge.image" },
+]
+
+[[panel]]
+title = "MACHINE"
+rows = [
+  { label = "Video", setting = "Video standard" },
+  { label = "High resolution", setting = "Pseudo high resolution" },
+  { label = "DSP firmware", setting = "DSP firmware" },
+  { label = "Joystick ports", setting = "Joystick ports" },
+  { label = "Up", state = "machine.uptime" },
+]
+
+[[command]]
+op = "snes.run"
+title = "Run a cartridge"
+help = "Puts a .sfc or .smc file into the console and starts it; give the path of the file."
+word = "/cart"
+
+[[command]]
+op = "snes.save"
+title = "Save the battery RAM"
+help = "Writes the battery RAM of the cartridge to its save file now."
+word = "/battery"
+
+[[command]]
+op = "snes.sound"
+title = "Sound check"
+help = "Runs the check of the sound and shows what it found."
+word = "/soundcheck"

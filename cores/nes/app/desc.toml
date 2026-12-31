@@ -109,3 +109,24 @@ pc_keys = true
 # the slot of the core's own media engine; its three functions (spec, mount, eject) are code
 [mount]
 names = ["Cartridge"]
+
+# ---- what a client of the running core shows (T389 D10, D11; record 12 of the .cor): the status panels and the words of the core's own operations
+[[panel]]
+title = "CARTRIDGE"
+rows = [
+  { label = "Loaded", state = "nes.cartridge.image" },
+]
+
+[[panel]]
+title = "MACHINE"
+rows = [
+  { label = "Console", setting = "Console type" },
+  { label = "Joystick ports", setting = "Joystick ports" },
+  { label = "Up", state = "machine.uptime" },
+]
+
+[[command]]
+op = "nes.run"
+title = "Run a cartridge"
+help = "Puts a .nes file into the console and starts it; give the path of the file."
+word = "/cart"
