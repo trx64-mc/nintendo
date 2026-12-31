@@ -4,8 +4,8 @@ The Nintendo Entertainment System and the Super Nintendo for TRX64U MultiCore on
 
 | Core | Folder | Version |
 |---|---|---|
-| Nintendo Entertainment System | `cores/nes/` | 0.4.0 |
-| Super Nintendo | `cores/snes/` | 0.4.0 |
+| Nintendo Entertainment System | `cores/nes/` | 0.5.0 |
+| Super Nintendo | `cores/snes/` | 0.5.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: experimental.
 
@@ -13,6 +13,17 @@ Each core is a large core: its own bitstream, its own `.cor`, its own app. State
 - Super NES: cartridges as `.sfc` or `.smc`.
 
 No cartridge image is in this repository or in a `.cor`.
+
+## New in 0.5.0
+
+For both cores:
+
+- **LEDs of the case**: what `LED 1`, `LED 2` and `LED 3` show is chosen in F8 of the host menu (host 0.4.1).
+- **Optical sound**: the sound also comes out of the 3.5 mm audio jack as S/PDIF (48 kHz). You need an optical cable with a 3.5 mm mini-TOSLINK plug.
+- **Steadier picture for capture devices**: the vertical sync now starts together with the horizontal one. At a picture change, the pause and the time of the question follow the host's
+  `Sync pause` and `Confirm time` (F8, host 0.4.1).
+- **Bug report** in the core's F8 writes the report now. Before, it did nothing ([#563](https://github.com/Jondalar/TRX64U-MultiCore/issues/563)).
+- Built with SDK 0.11.0.
 
 ## New in 0.4.0
 
