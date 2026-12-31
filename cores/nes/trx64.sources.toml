@@ -745,3 +745,22 @@ from = "blocks/video-chips/video-nes-ppu/ppu.sv"
 to = "cores/nes/rtl/ppu.sv"
 sha256 = "fe57d56e28ec1cc117a961589f003faf54c4a56518f35494dc9476043cffdf31"
 mode = "100644"
+
+[[source]]
+id = "host-platform/sd-slow"
+release = "kit-0.3.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "1d023ea6b5ddbeea1caef5dc7848417640cc5408"
+archive_sha256 = "4d0b46a81964ec16662542052baccdb208833535a6d7381b4d705bb99bcf07f5"
+
+[[source.file]]
+from = "blocks/host-platform/sd-slow/README.md"
+to = "cores/nes/blocks/host-platform/sd-slow/README.md"
+sha256 = "b8ebea598af546c56b68f0ddee580e4918e88f466b416b60c40cb69cc30a7d54"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/sd-slow/sd_port.vhd"
+to = "cores/nes/blocks/host-platform/sd-slow/sd_port.vhd"
+sha256 = "f9ef50eb9e2b3b758dc4ea47ae856d216ca68522b2be68ff40e83970818274ad"
+mode = "100644"
