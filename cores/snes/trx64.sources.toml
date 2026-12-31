@@ -756,6 +756,6 @@ mode = "100644"
 
 [[source.file]]
 from = "blocks/host-platform/sd-slow/sd_port.vhd"
-to = "cores/snes/blocks/host-platform/sd-slow/sd_port.vhd"
+to = "cores/snes/mono/host/sd_port.vhd"
 sha256 = "f9ef50eb9e2b3b758dc4ea47ae856d216ca68522b2be68ff40e83970818274ad"
 mode = "100644"

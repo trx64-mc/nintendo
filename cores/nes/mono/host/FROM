@@ -22,6 +22,8 @@ T275 (2026-12-02, #189): hdmi_enc/packet_picker.sv wraps the IEC 60958 frame cou
 
 T259 D34 (2026-12-05): av_rate.v added. Not a host/ file: it exists in cores/nes/mono/host only (a shared file would move every large core's key); the bench cores/nes/sim/run_rate.sh reads the NES one.
 
+T385 / T390 (2026-12-31): case_leds.v, gideon_vhdl.tcl, hdmi_timing.v, pins.xdc, top.v and ultimate_sys.vhd from kit-0.3.0 (LED registers, optical S/PDIF, vsync with hsync); spdif_out.v and sd_port.vhd (block sd-slow) added.
+
 Files:
 app_i2c.v
 app_input.v
@@ -88,3 +90,5 @@ usb_dpram.vhd
 usb_phy.v
 usb_pins.xdc
 vic_scaler.v
+sd_port.vhd
+spdif_out.v
