@@ -734,3 +734,22 @@ from = "blocks/video-chips/video-snes-ppu/PPU_PKG.vhd"
 to = "cores/snes/rtl/PPU_PKG.vhd"
 sha256 = "bf8ba2b9ef86a61a56b76d62bf6dfe29d37f6d7f75f04b324f340317a436c18b"
 mode = "100644"
+
+[[source]]
+id = "host-platform/sd-slow"
+release = "kit-0.3.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "1d023ea6b5ddbeea1caef5dc7848417640cc5408"
+archive_sha256 = "4d0b46a81964ec16662542052baccdb208833535a6d7381b4d705bb99bcf07f5"
+
+[[source.file]]
+from = "blocks/host-platform/sd-slow/README.md"
+to = "cores/snes/blocks/host-platform/sd-slow/README.md"
+sha256 = "b8ebea598af546c56b68f0ddee580e4918e88f466b416b60c40cb69cc30a7d54"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/sd-slow/sd_port.vhd"
+to = "cores/snes/blocks/host-platform/sd-slow/sd_port.vhd"
+sha256 = "f9ef50eb9e2b3b758dc4ea47ae856d216ca68522b2be68ff40e83970818274ad"
+mode = "100644"
