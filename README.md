@@ -4,8 +4,8 @@ The Nintendo Entertainment System and the Super Nintendo for TRX64U MultiCore on
 
 | Core | Folder | Version |
 |---|---|---|
-| Nintendo Entertainment System | `cores/nes/` | 0.5.0 |
-| Super Nintendo | `cores/snes/` | 0.5.0 |
+| Nintendo Entertainment System | `cores/nes/` | 0.6.0 |
+| Super Nintendo | `cores/snes/` | 0.6.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: experimental.
 
@@ -13,6 +13,13 @@ Each core is a large core: its own bitstream, its own `.cor`, its own app. State
 - Super NES: cartridges as `.sfc` or `.smc`.
 
 No cartridge image is in this repository or in a `.cor`.
+
+## New in 0.6.0
+
+- **Apps on F6**: the core's menu has the page `Apps` as soon as an application with a page of its own is installed, for example the terminal (`terminal.u2a`). You add one in the File Browser of the host with **A** (MultiCore 0.4.1).
+- **A USB stick comes back** after a failed transfer. Before, one failed read or write gave the stick up until a restart ([#575](https://github.com/Jondalar/TRX64U-MultiCore/issues/575)).
+- **`SD` is on the screen only while an SD card is in.**
+- Built with SDK 0.13.0. The bitstreams are those of 0.5.0.
 
 ## New in 0.5.0
 
